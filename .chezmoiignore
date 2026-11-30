@@ -93,6 +93,8 @@ scratchpad/
 # 6. un-ignore specific files inside `~/.local` and `~/.cache`
 !.local/share/zsh/.keep
 !.cache/zsh/.keep
+!.local/bin/
+!.local/bin/nvim-alternatives.sh
 
 # 7. WezTerm sets TERM=wezterm; without this terminfo, zle on the remote can't redraw
 #    (broken backspace, autosuggestion garbage)
