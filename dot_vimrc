@@ -1,0 +1,18 @@
+" Fallback for machines where Neovim isn't installed and plain Vim runs instead.
+"
+" Having any ~/.vimrc makes Vim skip $VIMRUNTIME/defaults.vim, so load it explicitly to
+" keep the behaviour Vim had with no vimrc at all.
+unlet! skip_defaults_vim
+source $VIMRUNTIME/defaults.vim
+
+" WezTerm sets TERM=wezterm, and Vim >= 9.0.0920 then enables the kitty keyboard protocol
+" (default `keyprotocol` contains `wezterm:kitty`). Over ssh, Vim doesn't fully restore the
+" terminal on exit, so the local WezTerm tab is left broken (Up prints "A") even after the
+" ssh session ends. Prepend `wezterm:none` (first match wins) and keep the other defaults.
+" 'keyprotocol' is only consulted when 'term' is set, which happens before the vimrc runs,
+" so re-set 'term' afterwards or the change has no effect.
+if exists('+keyprotocol')
+  set keyprotocol-=wezterm:kitty
+  set keyprotocol^=wezterm:none
+  let &term = &term
+endif

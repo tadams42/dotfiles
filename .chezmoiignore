@@ -52,6 +52,8 @@ scratchpad/
 
 # 2. un-ignore some root files
 !.zshenv
+# Vim fallback for hosts without Neovim: stops Vim from leaving WezTerm in kitty keyboard mode
+!.vimrc
 
 # 3. un-ignore paths for `~/.config`: we must "open" each directory level to reach the
 #    final targets, and `dir/**` to reach everything below it
