@@ -15,9 +15,22 @@
   conflictStyle = zdiff3
 
 [user]
-  # email = tomislav.adamic@gmail.com
-	email = tomislav.adamic@tellus.hr
-	name = Tomislav Adamic
+  name = Tomislav Adamic
+  # No default email on purpose: it comes from the remote-based includes below. A repo
+  # matching none of them (no remote yet, someone else's upstream) refuses to commit until
+  # `git config user.email ...` is set locally, instead of silently using the wrong one.
+  useConfigOnly = true
+
+# Identity by remote URL (git >= 2.36). Repo-local user.email still wins.
+# Bitbucket ssh remotes are git@ssh.bitbucket.org:..., hence the leading *.
+[includeIf "hasconfig:remote.*.url:*bitbucket.org:tellusdoo/**"]
+  path = identity-tellus
+[includeIf "hasconfig:remote.*.url:https://*bitbucket.org/tellusdoo/**"]
+  path = identity-tellus
+[includeIf "hasconfig:remote.*.url:git@github.com:tadams42/**"]
+  path = identity-personal
+[includeIf "hasconfig:remote.*.url:https://github.com/tadams42/**"]
+  path = identity-personal
 
 [pull]
   rebase = merges
