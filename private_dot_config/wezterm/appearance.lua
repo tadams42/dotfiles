@@ -168,7 +168,7 @@ local function setup_tab_title(config)
 		local accent = C.overlay0
 		local title_fg = C.subtext0
 		if tab.is_active then
-			accent = C.peach
+			accent = C.green
 			title_fg = C.text
 		elseif has_unseen_output then
 			accent = C.blue
