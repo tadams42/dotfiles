@@ -1,7 +1,5 @@
 #!/usr/bin/zsh
 
-(( $+commands[docker] )) || return
-
 {{- if not .isUserRoot }}
 
 export DOCKER_BUILDKIT=1

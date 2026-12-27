@@ -133,7 +133,10 @@ setopt MULTIOS
 #     - $HOME/bin
 #     - $HOME/.local/bin
 #     - system paths
-if [ -d "$HOME/.local/bin" ] ; then
+#
+# Skip it when it is already in PATH. Nested shells source this file again, and
+# prepending again would put it ahead of an activated virtualenv.
+if [[ -d "$HOME/.local/bin" && ":$PATH:" != *":$HOME/.local/bin:"* ]] ; then
     export PATH="$HOME/.local/bin:$PATH"
 fi
 

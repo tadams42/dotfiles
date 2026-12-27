@@ -11,3 +11,27 @@
 # listing, it will have a hyphen at the start of the program name
 #
 # Global Order: zshenv, zprofile, zshrc, zlogin
+
+########################################################################################
+# Environment variables for external tools.
+#
+# SDDM sources this file when it starts the Plasma session (see
+# `/etc/sddm/wayland-session`), so Plasma and every app it starts inherit these
+# variables. Terminals inherit them too. Changes reach Plasma after the next login; use
+# `exec zsh -l` to pick them up in a single terminal.
+#
+# Only exports belong here. Aliases, functions and shell options are not inherited by
+# child processes, so they go into `.zshrc`. Don't move these into `.zshenv`: it runs in
+# every nested shell and would prepend to PATH again, ahead of an activated virtualenv.
+########################################################################################
+source $HOME/.config/zsh/cli_utilities_configuration/docker.sh
+source $HOME/.config/zsh/cli_utilities_configuration/electron.sh
+source $HOME/.config/zsh/cli_utilities_configuration/gnupg.sh
+source $HOME/.config/zsh/cli_utilities_configuration/psql.sh
+source $HOME/.config/zsh/cli_utilities_configuration/python.sh
+source $HOME/.config/zsh/cli_utilities_configuration/rust.sh
+source $HOME/.config/zsh/cli_utilities_configuration/vagrant.sh
+source $HOME/.config/zsh/cli_utilities_configuration/vcpkg.sh
+
+# Ensure path arrays do not contain duplicates.
+typeset -gU cdpath fpath mailpath path

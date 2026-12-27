@@ -48,13 +48,13 @@ Remote machines receive: `.zshenv`, the full `~/.config/zsh/` directory (all ZSH
 `~/.zshenv` (via symlink → `.config/zsh/.zshenv`) sets `ZDOTDIR=$HOME/.config/zsh`, redirecting all subsequent ZSH startup file lookups into `~/.config/zsh/`. The load order is:
 
 1. `.zshenv` — XDG vars, PATH, ZSH options, `ZDOTDIR`; sourced for all shells including non-interactive
-2. `.zprofile` — login shells only; currently a stub
+2. `.zprofile` — login shells and the Plasma session (via SDDM); sources the `cli_utilities_configuration/*.sh` files that only export env vars (rust, docker, gnupg, etc.)
 3. `.zshrc` — interactive shells; sources everything below in order:
    - `shell_configuration/01_colors.zsh` — `LS_COLORS` via `dircolors` or `vivid`
    - `shell_configuration/02_antidote.zsh` — plugin manager + plugins from `dot_zsh_plugins.txt`
    - `shell_configuration/03_history.zsh` — history options + `fzf` key bindings
    - `shell_configuration/04_prompt.zsh` — starship prompt
-   - `cli_utilities_configuration/*.sh` — one file per tool (bat, eza, fnm, ripgrep, etc.)
+   - `cli_utilities_configuration/*.sh` — one file per tool (bat, eza, fnm, ripgrep, etc.), except those sourced by `.zprofile`
    - `shell_configuration/05_completion.zsh` — `compinit` and all `zstyle` completion config; must run last
 
 ### Antidote (plugin manager)
