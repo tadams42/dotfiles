@@ -3,22 +3,25 @@
 # Only change from the packaged file: both Exec lines run the CLI wrapper
 # /usr/bin/code instead of the raw Electron binary /usr/share/code/code.
 #
-# Why: KDE Plasma launches .desktop apps inside a transient systemd
-# app-*@<uuid>.service. The raw Electron binary then moves its main process
-# into its own app-*-<pid>.scope, splitting VS Code's process tree across two
-# units. VS Code misbehaves under that split:
+# Why: desktop launches start with a soft limit of 1024 open files. With the
+# raw Electron binary, VS Code's renderer keeps that limit, and the burst of
+# IPC messages at startup can use up all 1024 descriptors. The window then
+# freezes or dies:
 #   - 1.129 (2026-07): window died ~2s after a panel/menu launch.
-#   - 1.146 (2026-11): when a workspace is restored at startup, the window
-#     deadlocks ("This window is not responding"), or once crashed with
-#     renderer code 135 (SIGBUS). Empty-window starts and terminal launches
-#     were unaffected.
-# The /usr/bin/code wrapper spawns Electron detached, which avoids the split.
+#     https://github.com/microsoft/vscode/issues/326092 (fixed in 1.129.1)
+#   - 1.146 (2026-11): window froze ("This window is not responding") when a
+#     workspace was restored at startup, or once crashed with renderer code
+#     135 (SIGBUS).
+#     https://github.com/microsoft/vscode/issues/352058 (fix planned for 1.152)
+# The /usr/bin/code wrapper runs Node first, which raises the soft limit, and
+# Electron inherits the raised limit.
 #
 # The filename MUST match the packaged desktop file, or it doesn't shadow it.
 # It used to be code.desktop; the package renamed it to com.microsoft.VSCode.desktop,
 # which silently disabled the earlier override. Re-check after VS Code updates.
 #
-# Remove once a panel launch that restores a workspace works without this file.
+# Remove on VS Code 1.152 or later, once a few panel launches that restore a
+# workspace work without this file. Run kbuildsycoca6 after removing it.
 [Desktop Entry]
 Name=Visual Studio Code
 Comment=Code Editing. Redefined.
